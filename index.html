@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maheesh Perera Wijayagunawardana | Creative Computing Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bg: '#090b10',
+            surface: '#11151f',
+            surfaceHover: '#171d2b',
+            border: '#1f2738',
+            accent: '#f59e0b',
+            accentSoft: 'rgba(245, 158, 11, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090b10;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(9, 11, 16, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 45%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-glow:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 12px 35px -10px rgba(245, 158, 11, 0.14);
+    }
+    .modal-backdrop {
+      background: rgba(5, 7, 11, 0.86);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 font-bold text-white tracking-tight shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center font-extrabold text-sm">MP</span>
+        <span class="hidden sm:inline text-sm sm:text-base">Maheesh Perera</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#projects" class="hover:text-amber-400 transition">Projects</a>
+        <a href="#experience" class="hover:text-amber-400 transition">Experience</a>
+        <a href="#skills" class="hover:text-amber-400 transition">Skills</a>
+        <a href="#education" class="hover:text-amber-400 transition">Education</a>
+        <a href="#certifications" class="hover:text-amber-400 transition">Certifications</a>
+        <a href="#contact" class="hover:text-amber-400 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="downloadCVPDF()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs sm:text-sm transition shadow-lg shadow-amber-500/20 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+          <span>Download CV (PDF)</span>
+        </button>
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-slate-800 text-slate-300 hover:text-white" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800/80 bg-[#0b0e16] px-4 py-3 space-y-2 text-sm text-slate-300">
+      <a href="#projects" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-400">Projects</a>
+      <a href="#experience" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-400">Experience</a>
+      <a href="#skills" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-400">Skills</a>
+      <a href="#education" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-400">Education</a>
+      <a href="#certifications" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-400">Certifications</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-1.5 hover:text-amber-400">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top" class="pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Content -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span>Creative Computing Undergraduate • SLIIT</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-white leading-[1.12]">
+          Maheesh Perera <br />
+          <span class="gradient-text">Wijayagunawardana</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+          BSc (Hons) in Creative Computing undergraduate at SLIIT passionate about
+          <strong class="text-white font-medium">UI/UX design</strong>,
+          <strong class="text-white font-medium">immersive VR experiences</strong>,
+          <strong class="text-white font-medium">commercial AI art</strong>, and
+          <strong class="text-white font-medium">social media marketing</strong>. Over 3 years of active experience creating licensed digital visuals on
+          <a href="https://stock.adobe.com/contributor/211517425/MP%20photo%20lab" target="_blank" rel="noopener" class="text-amber-400 hover:underline">Adobe Stock ("MP photo lab")</a> and
+          <a href="https://www.zedge.net/profile/maheesh-perera" target="_blank" rel="noopener" class="text-sky-400 hover:underline">ZEDGE ("@maheesh-perera")</a>—combining visual storytelling and creative technology to build impactful digital campaigns.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#projects" class="w-full sm:w-auto text-center px-5 py-3 rounded-xl bg-white text-slate-950 font-semibold text-sm hover:bg-slate-200 transition">
+            Explore Featured Work
+          </a>
+          <button onclick="downloadCVPDF()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-surface border border-border hover:border-amber-500/50 text-white font-semibold text-sm transition cursor-pointer">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span>Download CV (PDF)</span>
+          </button>
+          <a href="maheesh_wijayagunawardana_cv.html" target="_blank" class="w-full sm:w-auto text-center px-4 py-3 rounded-xl border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white text-sm font-medium transition">
+            Open Printable CV ↗
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800/80 max-w-lg">
+          <div>
+            <div class="text-xl sm:text-2xl font-bold text-white">3+ Yrs</div>
+            <div class="text-xs text-slate-400">Stock & Digital Art</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-bold text-white">SLIIT</div>
+            <div class="text-xs text-slate-400">BSc (Hons) Computing</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-bold text-white">10+</div>
+            <div class="text-xs text-slate-400">Verified Credentials</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Portrait Card -->
+      <div class="lg:col-span-5">
+        <div class="relative max-w-sm mx-auto">
+          <div class="absolute -inset-1 rounded-3xl bg-gradient-to-tr from-amber-500/30 via-sky-500/20 to-purple-500/30 blur-xl opacity-75"></div>
+          <div class="relative rounded-3xl bg-surface border border-border p-4 sm:p-5 shadow-2xl">
+            <div class="relative aspect-square rounded-2xl overflow-hidden bg-slate-900 border border-slate-800">
+              <img id="heroAvatarImg" src="e38f4b2f.jpeg" alt="Maheesh Perera 3D Designer Portrait"
+                   onerror="this.style.display='none'; document.getElementById('avatarFallback').classList.remove('hidden');"
+                   class="w-full h-full object-cover" />
+              <!-- Fallback SVG when local image file is not yet placed alongside index.html -->
+              <div id="avatarFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 p-6 text-center">
+                <div class="w-24 h-24 rounded-full bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-3xl font-extrabold text-amber-400 mb-3">MP</div>
+                <p class="text-sm font-semibold text-white">Maheesh Perera</p>
+                <p class="text-xs text-slate-400 mt-1">Place <code class="text-amber-300">e38f4b2f.jpeg</code> in this folder to display your portrait</p>
+              </div>
+              <div class="absolute bottom-3 left-3 right-3 px-3 py-2 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/10 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-semibold text-white">Creative Technologist</p>
+                  <p class="text-[11px] text-slate-400 font-mono">UI/UX • VR • AI Art • Marketing</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 text-[10px] font-mono border border-amber-500/30">SLIIT</span>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between text-xs text-slate-400 px-1">
+              <span>Bandaragama, Sri Lanka</span>
+              <span class="text-slate-300 font-mono">SLQF Level 06</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Featured Projects Section -->
+  <section id="projects" class="py-16 sm:py-20 px-4 sm:px-6 border-t border-slate-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">Selected Portfolio</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Featured Projects</h2>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-2" id="projectFilters">
+          <button onclick="filterProjects('all', this)" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium bg-amber-500 text-slate-950 transition cursor-pointer">All</button>
+          <button onclick="filterProjects('marketing', this)" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface border border-border text-slate-300 hover:text-white transition cursor-pointer">Digital Marketing</button>
+          <button onclick="filterProjects('vr', this)" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-surface border border-border text-slate-300 hover:text-white transition cursor-pointer">UI/UX & VR</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8" id="projectsGrid">
+        <!-- Project 1: AND Design School -->
+        <article data-category="marketing" class="project-card group rounded-2xl bg-surface border border-border card-glow overflow-hidden transition duration-300 flex flex-col">
+          <div class="relative min-h-[14rem] sm:h-64 bg-slate-900 border-b border-border p-3 grid grid-cols-2 gap-2.5 overflow-hidden">
+            <div onclick="openLightbox('AND 1 - Copy.jpg', 'AND Design School — Editorial Campaign Poster')" class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800 cursor-zoom-in group/img">
+              <img src="AND 1 - Copy.jpg" alt="AND Design School Editorial Poster"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                   class="w-full h-full object-cover group-hover/img:scale-105 transition duration-300" />
+              <div class="hidden w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-amber-500/15 to-slate-950">
+                <span class="text-xs font-bold text-amber-300">AND DESIGN SCHOOL</span>
+                <span class="text-[11px] text-slate-300 mt-1">2027 Jan Intake</span>
+                <span class="text-[10px] text-slate-500 mt-2 font-mono">Editorial Variation</span>
+              </div>
+              <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/75 text-[10px] font-mono text-slate-200">Variation A</span>
+            </div>
+
+            <div onclick="openLightbox('AND 1.1.jpg', 'AND Design School — High-Fashion Campaign Poster')" class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800 cursor-zoom-in group/img">
+              <img src="AND 1.1.jpg" alt="AND Design School High-Fashion Poster"
+                   onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                   class="w-full h-full object-cover group-hover/img:scale-105 transition duration-300" />
+              <div class="hidden w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-sky-500/15 to-slate-950">
+                <span class="text-xs font-bold text-sky-300">AND DESIGN SCHOOL</span>
+                <span class="text-[11px] text-slate-300 mt-1">Diploma in Fashion</span>
+                <span class="text-[10px] text-slate-500 mt-2 font-mono">High-Fashion Variation</span>
+              </div>
+              <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/75 text-[10px] font-mono text-slate-200">Variation B</span>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs font-mono text-amber-400 mb-2">
+                <span>DIGITAL MARKETING & BRANDING</span>
+                <span class="text-slate-400">2027 Intake</span>
+              </div>
+              <h3 class="text-xl font-bold text-white group-hover:text-amber-400 transition">
+                AND Design School — 2027 Intake Campaign Design
+              </h3>
+              <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+                Designed multi-style promotional posters (Editorial & High-Fashion variations) for the Diploma in Fashion Designing campaign, focusing on visual hierarchy, brand positioning, and social media conversion.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-mono">Adobe Photoshop</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 text-xs">Social Media Marketing</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 text-xs">A/B Creative Testing</span>
+              </div>
+
+              <button onclick="openCaseStudy('and')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-sm font-medium text-white transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>View Campaign Case Study</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Sigiriya VR Zipline Experience -->
+        <article data-category="vr" class="project-card group rounded-2xl bg-surface border border-border card-glow overflow-hidden transition duration-300 flex flex-col">
+          <div class="relative min-h-[14rem] sm:h-64 bg-gradient-to-br from-slate-900 via-[#0d1726] to-slate-950 border-b border-border p-6 flex flex-col justify-between overflow-hidden">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-md bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-mono">META QUEST VR</span>
+              <span class="text-xs font-mono text-slate-400">Unity • C#</span>
+            </div>
+
+            <div class="my-auto py-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-white">Sigiriya & Pidurangala Aerial Route</p>
+                  <p class="text-xs text-slate-400">3D Spatialized Binaural ASMR & Haptic Telemetry</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-mono">
+              <div class="py-1.5 px-2 rounded-lg bg-slate-950/70 border border-slate-800 text-slate-300">Binaural Audio</div>
+              <div class="py-1.5 px-2 rounded-lg bg-slate-950/70 border border-slate-800 text-slate-300">Haptic Pulse</div>
+              <div class="py-1.5 px-2 rounded-lg bg-slate-950/70 border border-slate-800 text-slate-300">6DoF Physics</div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-xs font-mono text-sky-400 mb-2">
+                <span>IMMERSIVE VR & SPATIAL AUDIO</span>
+                <span class="text-slate-400">Cultural Heritage</span>
+              </div>
+              <h3 class="text-xl font-bold text-white group-hover:text-sky-400 transition">
+                Sigiriya VR Zipline Experience
+              </h3>
+              <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+                Developed an interactive cultural VR experience on Meta Quest featuring 3D spatialized binaural ASMR audio zones and real-time audio-reactive vibrations.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-sky-500/10 border border-sky-500/25 text-sky-300 text-xs font-mono">Unity</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 text-xs font-mono">C#</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300 text-xs">Meta Spatial Audio</span>
+              </div>
+
+              <button onclick="openCaseStudy('vr')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-sm font-medium text-white transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>View Technical Architecture</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Creative & Independent Experience -->
+  <section id="experience" class="py-16 sm:py-20 px-4 sm:px-6 border-t border-slate-900 bg-[#0b0e15]">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">Independent Digital Platforms</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mb-10">Creative & Independent Experience</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Adobe Stock -->
+        <div class="rounded-2xl bg-surface border border-border p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/25 text-xs font-mono mb-2">Jun 2023 – Present</span>
+              <h3 class="text-lg font-bold text-white">Adobe Stock Content Contributor</h3>
+              <p class="text-sm text-amber-400 font-medium">"MP photo lab" • Contributor ID: 211517425</p>
+            </div>
+            <a href="https://stock.adobe.com/contributor/211517425/MP%20photo%20lab" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 transition">
+              Portfolio ↗
+            </a>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Create and publish commercial generative AI artwork, illustrations, and photography for global licensing with 4K+ upscaling, retouching, and SEO metadata optimization.
+          </p>
+        </div>
+
+        <!-- ZEDGE -->
+        <div class="rounded-2xl bg-surface border border-border p-6 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-md bg-sky-500/10 text-sky-300 border border-sky-500/25 text-xs font-mono mb-2">Nov 2023 – Present</span>
+              <h3 class="text-lg font-bold text-white">ZEDGE Digital Content Contributor</h3>
+              <p class="text-sm text-sky-400 font-medium">Creator Handle: @maheesh-perera</p>
+            </div>
+            <a href="https://www.zedge.net/profile/maheesh-perera" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-200 transition">
+              Profile ↗
+            </a>
+          </div>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Design high-resolution mobile wallpapers, lock-screen visuals, and curated AI art collections for global mobile audiences.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills & Languages -->
+  <section id="skills" class="py-16 sm:py-20 px-4 sm:px-6 border-t border-slate-900">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">Core Competencies</p>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mb-10">Technical & Creative Skills</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-2xl bg-surface border border-border p-5 space-y-3">
+          <div class="text-amber-400 font-mono text-xs uppercase">01 / Design & Video</div>
+          <h3 class="font-bold text-white">Visual & Motion Suite</h3>
+          <ul class="text-sm text-slate-300 space-y-1.5">
+            <li>• Adobe Photoshop & Illustrator</li>
+            <li>• Adobe Premiere Pro (Video Editing)</li>
+            <li>• UI/UX Wireframing & Prototyping (Figma)</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-surface border border-border p-5 space-y-3">
+          <div class="text-sky-400 font-mono text-xs uppercase">02 / Immersive & Code</div>
+          <h3 class="font-bold text-white">Development & VR</h3>
+          <ul class="text-sm text-slate-300 space-y-1.5">
+            <li>• VR & Spatial Audio (Unity, C#)</li>
+            <li>• Full-Stack Web (HTML, CSS, JS)</li>
+            <li>• Python Programming & Data Modeling</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-surface border border-border p-5 space-y-3">
+          <div class="text-purple-400 font-mono text-xs uppercase">03 / Growth & Media</div>
+          <h3 class="font-bold text-white">Marketing & Stock SEO</h3>
+          <ul class="text-sm text-slate-300 space-y-1.5">
+            <li>• Social Media & Digital Marketing</li>
+            <li>• Google Ads & Content Strategy</li>
+            <li>• Photography & Stock SEO Metadata</li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-surface border border-border p-5 space-y-3">
+          <div class="text-emerald-400 font-mono text-xs uppercase">04 / Communication</div>
+          <h3 class="font-bold text-white">Languages</h3>
+          <ul class="text-sm text-slate-300 space-y-1.5">
+            <li>• <strong class="text-white">Sinhala</strong> — Native / Bilingual</li>
+            <li>• <strong class="text-white">English</strong> — Professional Working</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="py-16 sm:py-20 px-4 sm:px-6 border-t border-slate-900 bg-[#0b0e15]">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">Academic Background</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Education & Examination Results</h2>
+        </div>
+        <a href="https://certificate.doenets.lk/" target="_blank" rel="noopener" class="text-xs font-mono text-slate-300 hover:text-amber-400 underline underline-offset-4">
+          Verify DoE Sri Lanka Results Online ↗
+        </a>
+      </div>
+
+      <div class="space-y-6">
+        <!-- SLIIT -->
+        <div class="rounded-2xl bg-surface border border-border p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-mono">2024 – Present</span>
+            <span class="text-xs font-mono text-slate-400">SLQF Level 06 • Malabe Campus</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">BSc (Hons) in Creative Computing</h3>
+          <p class="text-sm text-slate-300 mt-1">Sri Lanka Institute of Information Technology (SLIIT) — Faculty of Computing</p>
+        </div>
+
+        <!-- Sri Sumangala College -->
+        <div class="rounded-2xl bg-surface border border-border p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">2009 – 2023</span>
+              <h3 class="text-xl font-bold text-white mt-2">Sri Sumangala College, Panadura</h3>
+            </div>
+            <span class="text-xs font-mono text-slate-400">Department of Examinations, Sri Lanka</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <!-- A/L -->
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800/90 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-semibold text-white text-sm">G.C.E. Advanced Level (2023)</h4>
+                <span class="text-[11px] font-mono text-slate-400">Ref: VB663C</span>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-slate-200 font-medium">ICT: A (Distinction)</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300">Combined Maths: S</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300">Physics: S</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-slate-300">General English: S</span>
+              </div>
+              <p class="text-xs font-mono text-slate-400">Z-Score: +0.4515 • Common General Test: 80</p>
+            </div>
+
+            <!-- O/L -->
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800/90 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-semibold text-white text-sm">G.C.E. Ordinary Level (2020)</h4>
+                <span class="text-[11px] font-mono text-slate-400">Ref: VJS7SG</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                <strong class="text-white">4 A's</strong> (Mathematics, Science, ICT, Commerce),
+                <strong class="text-white">3 B's</strong> (Sinhala, Buddhism, History),
+                <strong class="text-white">2 C's</strong> (English, Art)
+              </p>
+              <p class="text-xs font-mono text-slate-400">Index No: 61218456</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications & Skill Badges -->
+  <section id="certifications" class="py-16 sm:py-20 px-4 sm:px-6 border-t border-slate-900">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">Marketing • Development • Cloud</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Certifications & Skill Badges</h2>
+        </div>
+
+        <a href="https://drive.google.com/drive/folders/12-61RqCe9maIhjbA3QZGdDJAT_cZ40Sk" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-medium transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Verify All Certificates (Google Drive) ↗</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-surface border border-border p-4 flex items-start gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Adobe Photoshop: Advanced Course</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Theory & Practical Certification (Issued 01/08/2023)</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-surface border border-border p-4 flex items-start gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Google Ads Creative Certification</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Google Skillshop</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-surface border border-border p-4 flex items-start gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400 mt-1.5 shrink-0"></span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">AI-Powered Shopping Ads Certification</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Google Skillshop</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-surface border border-border p-4 flex items-start gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-purple-400 mt-1.5 shrink-0"></span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Content Marketing Certification</h3>
+            <p class="text-xs text-slate-400 mt-0.5">HubSpot Academy</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-surface border border-border p-4 flex items-start gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-purple-400 mt-1.5 shrink-0"></span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Social Media Marketing Certification</h3>
+            <p class="text-xs text-slate-400 mt-0.5">HubSpot Academy</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-surface border border-border p-4 flex items-start gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400 mt-1.5 shrink-0"></span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Python Programming & Python for Beginners</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Programming Credentials</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-surface border border-border p-4 flex items-start gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-400 mt-1.5 shrink-0"></span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Web Design for Beginners</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Frontend & Web Credential</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-surface border border-border p-4 flex items-start gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Looker: Data Modeling & Analytics</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Google Cloud Skill Badge</p>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-surface border border-border p-4 flex items-start gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
+          <div>
+            <h3 class="text-sm font-semibold text-white">AppSheet, GKE & Terraform</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Google Cloud Skill Badges</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 border-t border-slate-900 bg-[#0b0e15]">
+    <div class="max-w-4xl mx-auto text-center space-y-8">
+      <div>
+        <p class="text-xs font-mono uppercase tracking-widest text-amber-400 mb-2">Get In Touch</p>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white">Let's Connect & Collaborate</h2>
+        <p class="text-sm sm:text-base text-slate-400 mt-3 max-w-xl mx-auto">
+          Open to internships, freelance UI/UX & digital marketing campaigns, and creative technology collaborations.
+        </p>
+      </div>
+
+      <!-- Direct Contact Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+        <!-- Location -->
+        <div class="rounded-2xl bg-surface border border-border p-5">
+          <p class="text-xs text-slate-400">Location</p>
+          <p class="text-sm font-semibold text-white mt-1">Bandaragama, Western Province, Sri Lanka</p>
+        </div>
+
+        <!-- Email with Copy -->
+        <div class="rounded-2xl bg-surface border border-border p-5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs text-slate-400">Email</p>
+            <a href="mailto:maheeshperera@gmail.com" class="text-sm font-semibold text-white hover:text-amber-400 truncate block mt-1">maheeshperera@gmail.com</a>
+          </div>
+          <button onclick="copyText('maheeshperera@gmail.com', this)" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-200 shrink-0 transition cursor-pointer">
+            Copy
+          </button>
+        </div>
+
+        <!-- Phone / WhatsApp with Copy -->
+        <div class="rounded-2xl bg-surface border border-border p-5 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <p class="text-xs text-slate-400">Phone / WhatsApp</p>
+            <a href="tel:+94784681918" class="text-sm font-semibold text-white hover:text-amber-400 block mt-1">+94 78 468 1918</a>
+          </div>
+          <button onclick="copyText('+94 78 468 1918', this)" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs text-slate-200 shrink-0 transition cursor-pointer">
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <!-- Centered Portfolio & Profile Links -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="https://www.linkedin.com/in/maheesh-perera-wijayagunawardana" target="_blank" rel="noopener"
+           class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-surface hover:bg-surfaceHover border border-border text-sm font-medium text-white transition">
+          LinkedIn Profile ↗
+        </a>
+        <a href="https://stock.adobe.com/contributor/211517425/MP%20photo%20lab" target="_blank" rel="noopener"
+           class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-surface hover:bg-surfaceHover border border-border text-sm font-medium text-white transition">
+          Adobe Stock ("MP photo lab") ↗
+        </a>
+        <a href="https://www.zedge.net/profile/maheesh-perera" target="_blank" rel="noopener"
+           class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-surface hover:bg-surfaceHover border border-border text-sm font-medium text-white transition">
+          ZEDGE (@maheesh-perera) ↗
+        </a>
+        <a href="https://drive.google.com/drive/folders/12-61RqCe9maIhjbA3QZGdDJAT_cZ40Sk" target="_blank" rel="noopener"
+           class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-sm font-medium text-amber-300 transition">
+          Verified Certificates (Drive) ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-4 sm:px-6 border-t border-slate-900 text-center text-xs text-slate-500">
+    <p>© 2026 Maheesh Perera Wijayagunawardana. All rights reserved.</p>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div id="caseStudyModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-surface border border-border rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="closeCaseStudy()" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer">✕</button>
+      <div id="caseStudyContent"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 cursor-zoom-out">
+    <div class="max-w-3xl w-full text-center space-y-3" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="" class="max-h-[80vh] mx-auto rounded-xl border border-slate-700 shadow-2xl" />
+      <p id="lightboxCaption" class="text-sm text-slate-300"></p>
+      <button onclick="closeLightbox()" class="px-4 py-1.5 rounded-lg bg-slate-800 text-xs text-white cursor-pointer">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-amber-500', 'text-slate-950');
+        b.classList.add('bg-surface', 'border', 'border-border', 'text-slate-300');
+      });
+      btn.classList.remove('bg-surface', 'border', 'border-border', 'text-slate-300');
+      btn.classList.add('bg-amber-500', 'text-slate-950');
+
+      document.querySelectorAll('.project-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        btn.classList.add('text-amber-400', 'border-amber-500/50');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('text-amber-400', 'border-amber-500/50');
+        }, 1800);
+      });
+    }
+
+    function openLightbox(src, caption) {
+      const img = document.getElementById('lightboxImg');
+      img.src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    function openCaseStudy(type) {
+      const container = document.getElementById('caseStudyContent');
+      if (type === 'and') {
+        container.innerHTML = `
+          <span class="text-xs font-mono text-amber-400 uppercase">Campaign Case Study</span>
+          <h3 class="text-2xl font-bold text-white mt-1">AND Design School — 2027 Intake Campaign Design</h3>
+          <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+            Created a dual-aesthetic visual campaign for the Diploma in Fashion Designing (January 2027 Intake) tailored for Instagram, Facebook, and prospective design students.
+          </p>
+          <div class="mt-5 space-y-3 text-sm text-slate-300">
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <h4 class="font-semibold text-white">01. Visual Hierarchy & Typography</h4>
+              <p class="text-xs text-slate-400 mt-1">Balanced bold editorial headlines with clear intake dates, scholarship highlights, and call-to-action badges.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <h4 class="font-semibold text-white">02. Multi-Style A/B Variations</h4>
+              <p class="text-xs text-slate-400 mt-1">Produced both a clean Editorial layout (Variation A) and a bold High-Fashion layout (Variation B) in Adobe Photoshop to optimize audience engagement.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <span class="text-xs font-mono text-sky-400 uppercase">VR & Spatial Audio Architecture</span>
+          <h3 class="text-2xl font-bold text-white mt-1">Sigiriya VR Zipline Experience</h3>
+          <p class="text-sm text-slate-300 mt-3 leading-relaxed">
+            An immersive Meta Quest virtual reality journey gliding between Pidurangala Rock and Sigiriya Lion Rock, blending Sri Lankan heritage with sensory technology.
+          </p>
+          <div class="mt-5 space-y-3 text-sm text-slate-300">
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <h4 class="font-semibold text-white">01. 3D Spatialized Binaural ASMR Zones</h4>
+              <p class="text-xs text-slate-400 mt-1">Implemented directional wind rush, cable resonance, and ambient forest acoustics using Meta Spatial Audio SDK in Unity.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
+              <h4 class="font-semibold text-white">02. Audio-Reactive Haptic Feedback</h4>
+              <p class="text-xs text-slate-400 mt-1">Scripted real-time C# controller vibration curves synchronized to zipline velocity and cable tension.</p>
+            </div>
+          </div>
+        `;
+      }
+      document.getElementById('caseStudyModal').classList.remove('hidden');
+    }
+
+    function closeCaseStudy() {
+      document.getElementById('caseStudyModal').classList.add('hidden');
+    }
+
+    // Direct Two-Column A4 PDF Generator matching Maheesh_Perera_Wijayagunawardana_CV.pdf
+    function downloadCVPDF() {
+      if (!window.jspdf) {
+        window.open('maheesh_wijayagunawardana_cv.html', '_blank');
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+
+      // Header Banner
+      doc.setFillColor(24, 34, 56);
+      doc.rect(0, 0, 210, 32, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(17);
+      doc.text('Maheesh Perera Wijayagunawardana', 14, 15);
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10.5);
+      doc.setTextColor(210, 222, 240);
+      doc.text('Creative Computing Undergraduate', 14, 23);
+
+      // Left Sidebar Background
+      doc.setFillColor(245, 247, 250);
+      doc.rect(0, 32, 72, 265, 'F');
+
+      // Left Column Content
+      let ly = 42;
+      const leftSection = (title) => {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9.5);
+        doc.setTextColor(24, 34, 56);
+        doc.text(title, 10, ly);
+        doc.setDrawColor(200, 210, 225);
+        doc.line(10, ly + 1.5, 65, ly + 1.5);
+        ly += 6.5;
+      };
+
+      leftSection('CONTACT');
+      doc.setFontSize(8.2);
+      const contactItems = [
+        ['Phone:', '+94 78 468 1918'],
+        ['Email:', 'maheeshperera@gmail.com'],
+        ['Location:', 'Bandaragama, Sri Lanka'],
+        ['LinkedIn:', 'linkedin.com/in/maheesh-perera-wijayagunawardana'],
+        ['Adobe Stock:', 'MP photo lab (ID: 211517425)'],
+        ['ZEDGE:', '@maheesh-perera']
+      ];
+      contactItems.forEach(([label, val]) => {
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(50, 60, 75);
+        doc.text(label, 10, ly);
+        ly += 3.8;
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(70, 80, 95);
+        const lines = doc.splitTextToSize(val, 55);
+        doc.text(lines, 10, ly);
+        ly += lines.length * 3.8 + 1.5;
+      });
+
+      ly += 2;
+      leftSection('SKILLS');
+      const skills = [
+        'Graphic & Poster Design (Photoshop, Illustrator)',
+        'Video Editing (Adobe Premiere Pro)',
+        'UI/UX Wireframing & Prototyping (Figma)',
+        'Social Media & Digital Marketing',
+        'Full-Stack Web & Python Programming',
+        'Photography & Stock SEO Metadata',
+        'VR & Spatial Audio (Unity, C#)'
+      ];
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(55, 65, 81);
+      skills.forEach(s => {
+        const lines = doc.splitTextToSize('• ' + s, 55);
+        doc.text(lines, 10, ly);
+        ly += lines.length * 3.7 + 1.2;
+      });
+
+      ly += 2;
+      leftSection('CERTIFICATIONS');
+      const certs = [
+        'Adobe Photoshop: Advanced Course (2023)',
+        'Google Skillshop: Google Ads Creative & AI-Powered Shopping Ads',
+        'HubSpot Academy: Content & Social Media Marketing',
+        'Python Programming & Web Design for Beginners',
+        'Google Cloud: Looker, AppSheet, GKE & Terraform Badges'
+      ];
+      certs.forEach(c => {
+        const lines = doc.splitTextToSize('• ' + c, 55);
+        doc.text(lines, 10, ly);
+        ly += lines.length * 3.7 + 1.2;
+      });
+
+      ly += 2;
+      leftSection('LANGUAGES');
+      doc.text('• Sinhala (Native)', 10, ly);
+      ly += 4.2;
+      doc.text('• English (Professional)', 10, ly);
+
+      // Right Main Column
+      let ry = 42;
+      const rx = 79;
+      const rw = 120;
+
+      const rightSection = (title) => {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.setTextColor(24, 34, 56);
+        doc.text(title, rx, ry);
+        doc.setDrawColor(24, 34, 56);
+        doc.line(rx, ry + 1.5, rx + rw, ry + 1.5);
+        ry += 6.5;
+      };
+
+      rightSection('ABOUT ME');
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.5);
+      doc.setTextColor(55, 65, 81);
+      const aboutLines = doc.splitTextToSize(
+        'BSc (Hons) in Creative Computing undergraduate at SLIIT passionate about UI/UX design, immersive VR experiences, commercial AI art, and social media marketing. Over 3 years of active experience creating licensed digital visuals on Adobe Stock ("MP photo lab") and ZEDGE ("@maheesh-perera"). Interested in combining visual storytelling and creative technology to build impactful digital campaigns.',
+        rw
+      );
+      doc.text(aboutLines, rx, ry);
+      ry += aboutLines.length * 4 + 4;
+
+      rightSection('EDUCATION');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.8);
+      doc.setTextColor(24, 34, 56);
+      doc.text('BSc (Hons) in Creative Computing  (2024 - Present)', rx, ry);
+      ry += 4.2;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.3);
+      doc.setTextColor(75, 85, 99);
+      doc.text('Sri Lanka Institute of Information Technology (SLIIT) — Faculty of Computing, Malabe', rx, ry);
+      ry += 6;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.8);
+      doc.setTextColor(24, 34, 56);
+      doc.text('Sri Sumangala College, Panadura  (2009 - 2023)', rx, ry);
+      ry += 4.2;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.2);
+      doc.setTextColor(55, 65, 81);
+      const alLines = doc.splitTextToSize('A/L (2023): ICT: A (Distinction), Combined Maths: S, Physics: S, General English: S (Z-Score: +0.4515)', rw);
+      doc.text(alLines, rx, ry);
+      ry += alLines.length * 3.9 + 1;
+      const olLines = doc.splitTextToSize("O/L (2020): 4 A's (Maths, Science, ICT, Commerce), 3 B's, 2 C's", rw);
+      doc.text(olLines, rx, ry);
+      ry += olLines.length * 3.9 + 4;
+
+      rightSection('EXPERIENCE');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.8);
+      doc.setTextColor(24, 34, 56);
+      doc.text('Adobe Stock Content Contributor — "MP photo lab"  (Jun 2023 - Present)', rx, ry);
+      ry += 4;
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(8);
+      doc.setTextColor(100, 116, 139);
+      doc.text('Independent Contributor', rx, ry);
+      ry += 4;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.2);
+      doc.setTextColor(55, 65, 81);
+      const exp1 = doc.splitTextToSize('Create and publish commercial generative AI artwork, illustrations, and photography for global licensing with 4K+ upscaling, retouching, and SEO metadata optimization.', rw);
+      doc.text(exp1, rx, ry);
+      ry += exp1.length * 3.9 + 3;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.8);
+      doc.setTextColor(24, 34, 56);
+      doc.text('ZEDGE Digital Content Contributor — "@maheesh-perera"  (Nov 2023 - Present)', rx, ry);
+      ry += 4;
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(8);
+      doc.setTextColor(100, 116, 139);
+      doc.text('Independent Contributor', rx, ry);
+      ry += 4;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.2);
+      doc.setTextColor(55, 65, 81);
+      const exp2 = doc.splitTextToSize('Design high-resolution mobile wallpapers, lock-screen visuals, and curated AI art collections for global mobile audiences.', rw);
+      doc.text(exp2, rx, ry);
+      ry += exp2.length * 3.9 + 4;
+
+      rightSection('PROJECTS');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.8);
+      doc.setTextColor(24, 34, 56);
+      doc.text('AND Design School - 2027 Intake Campaign Design', rx, ry);
+      ry += 4;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.2);
+      doc.setTextColor(55, 65, 81);
+      const p1 = doc.splitTextToSize('Designed multi-style promotional posters (Editorial & High-Fashion variations) for the Diploma in Fashion Designing campaign, focusing on visual hierarchy, brand positioning, and social media conversion. (Tools: Adobe Photoshop)', rw);
+      doc.text(p1, rx, ry);
+      ry += p1.length * 3.9 + 3;
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(8.8);
+      doc.setTextColor(24, 34, 56);
+      doc.text('Sigiriya VR Zipline Experience', rx, ry);
+      ry += 4;
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(8.2);
+      doc.setTextColor(55, 65, 81);
+      const p2 = doc.splitTextToSize('Developed an interactive cultural VR experience on Meta Quest featuring 3D spatialized binaural ASMR audio zones and real-time audio-reactive vibrations. (Tools: Unity, C#, Meta Spatial Audio)', rw);
+      doc.text(p2, rx, ry);
+
+      doc.save('Maheesh_Perera_Wijayagunawardana_CV.pdf');
+    }
+  </script>
+</body>
+</html>

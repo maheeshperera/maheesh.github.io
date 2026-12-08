@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maheesh Perera Wijayagunawardana - CV</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #e5e7eb;
+      color: #1f2937;
+      padding: 20px;
+      line-height: 1.42;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px auto;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: #182238; color: #fff; }
+    .btn-secondary { background: #2563eb; color: #fff; }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      background: #182238;
+      color: #ffffff;
+      padding: 22px 28px;
+    }
+    .header h1 { font-size: 23px; font-weight: 700; letter-spacing: 0.2px; }
+    .header p { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+    .columns {
+      display: flex;
+      flex: 1;
+    }
+    .sidebar {
+      width: 34%;
+      background: #f4f6f9;
+      padding: 20px 18px;
+      border-right: 1px solid #e2e8f0;
+    }
+    .main {
+      width: 66%;
+      padding: 20px 24px;
+    }
+    h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #182238;
+      border-bottom: 1.5px solid #182238;
+      padding-bottom: 3px;
+      margin-bottom: 9px;
+      margin-top: 14px;
+    }
+    h2:first-child { margin-top: 0; }
+    .contact-item { margin-bottom: 7px; font-size: 11px; word-break: break-word; }
+    .contact-label { font-weight: 700; color: #111827; display: block; }
+    ul { padding-left: 15px; font-size: 11px; }
+    li { margin-bottom: 5px; }
+    p { font-size: 11.3px; margin-bottom: 8px; }
+    .entry { margin-bottom: 11px; }
+    .entry-title { font-weight: 700; font-size: 12px; color: #111827; }
+    .entry-sub { font-size: 10.8px; color: #4b5563; font-style: italic; margin-bottom: 3px; }
+    @media print {
+      body { background: none; padding: 0; }
+      .toolbar { display: none; }
+      .page { box-shadow: none; width: 100%; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="btn btn-secondary" onclick="downloadWord()">Download Word (.doc)</button>
+    <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="page" id="cvContent" contenteditable="true">
+    <div class="header">
+      <h1>Maheesh Perera Wijayagunawardana</h1>
+      <p>Creative Computing Undergraduate</p>
+    </div>
+
+    <div class="columns">
+      <div class="sidebar">
+        <h2>Contact</h2>
+        <div class="contact-item"><span class="contact-label">Phone</span>+94 78 468 1918</div>
+        <div class="contact-item"><span class="contact-label">Email</span>maheeshperera@gmail.com</div>
+        <div class="contact-item"><span class="contact-label">Location</span>Bandaragama, Western Province, Sri Lanka</div>
+        <div class="contact-item"><span class="contact-label">LinkedIn</span>linkedin.com/in/maheesh-perera-wijayagunawardana</div>
+        <div class="contact-item"><span class="contact-label">Adobe Stock</span>MP photo lab (ID: 211517425)</div>
+        <div class="contact-item"><span class="contact-label">ZEDGE</span>@maheesh-perera</div>
+
+        <h2>Skills</h2>
+        <ul>
+          <li>Graphic & Poster Design (Photoshop, Illustrator)</li>
+          <li>Video editing (Adobe Premiere Pro)</li>
+          <li>UI/UX Wireframing & Prototyping (Figma)</li>
+          <li>Social Media & Digital Marketing</li>
+          <li>Full-Stack Web & Python Programming</li>
+          <li>Photography & Stock SEO Metadata</li>
+          <li>VR & Spatial Audio Development (Unity, C#)</li>
+        </ul>
+
+        <h2>Certifications</h2>
+        <ul>
+          <li>Adobe Photoshop: Advanced Course (2023)</li>
+          <li>Google Skillshop: Google Ads Creative & AI-Powered Shopping Ads</li>
+          <li>HubSpot Academy: Content Marketing & Social Media Marketing</li>
+          <li>Programming & Web: Python Programming & Web Design for Beginners</li>
+          <li>Google Cloud: Looker, AppSheet, GKE & Terraform Badges</li>
+        </ul>
+
+        <h2>Languages</h2>
+        <ul>
+          <li>Sinhala</li>
+          <li>English</li>
+        </ul>
+      </div>
+
+      <div class="main">
+        <h2>About Me</h2>
+        <p>
+          BSc (Hons) in Creative Computing undergraduate at SLIIT passionate about UI/UX design, immersive VR experiences, commercial AI art, and social media marketing. Over 3 years of active experience creating licensed digital visuals on Adobe Stock ("MP photo lab") and ZEDGE ("@maheesh-perera"). Interested in combining visual storytelling and creative technology to build impactful digital campaigns.
+        </p>
+
+        <h2>Education</h2>
+        <div class="entry">
+          <div class="entry-title">UNDERGRADUATE AT SLIIT — BSc (Hons) in Creative Computing (2024 - Present)</div>
+          <div class="entry-sub">4-Year Honours Degree • Faculty of Computing, Malabe Campus</div>
+        </div>
+        <div class="entry">
+          <div class="entry-title">SRI SUMANGALA COLLEGE, PANADURA (2009 - 2023)</div>
+          <div class="entry-sub">G.C.E. Advanced Level (2023) & G.C.E. Ordinary Level (2020)</div>
+          <p>
+            <strong>A/L (2023):</strong> ICT: A (Distinction), Combined Maths: S, Physics: S, General English: S (Z-Score: +0.4515)<br />
+            <strong>O/L (2020):</strong> 4 A's (Maths, Science, ICT, Commerce), 3 B's, 2 C's
+          </p>
+        </div>
+
+        <h2>Experience</h2>
+        <div class="entry">
+          <div class="entry-title">Adobe Stock Content Contributor "MP photo lab"</div>
+          <div class="entry-sub">Independent Contributor (Jun 2023 - Present)</div>
+          <p>Create and publish commercial generative AI artwork, illustrations, and photography for global licensing with 4K+ upscaling, retouching, and SEO metadata optimization.</p>
+        </div>
+        <div class="entry">
+          <div class="entry-title">ZEDGE Digital Content Contributor - "@maheesh-perera"</div>
+          <div class="entry-sub">Independent Contributor (Nov 2023 - Present)</div>
+          <p>Design high-resolution mobile wallpapers, lock-screen visuals, and curated AI art collections for global mobile audiences.</p>
+        </div>
+
+        <h2>Projects</h2>
+        <div class="entry">
+          <div class="entry-title">AND Design School - 2027 Intake Campaign Design</div>
+          <p>Designed multi-style promotional posters (Editorial & High-Fashion variations) for the Diploma in Fashion Designing campaign, focusing on visual hierarchy, brand positioning, and social media conversion.<br /><strong>Tools:</strong> Adobe Photoshop</p>
+        </div>
+        <div class="entry">
+          <div class="entry-title">Sigiriya VR Zipline Experience</div>
+          <p>Developed an interactive cultural VR experience on Meta Quest featuring 3D spatialized binaural ASMR audio zones and real-time audio-reactive vibrations.<br /><strong>Tools:</strong> Unity, C#, Meta Spatial Audio</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function downloadWord() {
+      const content = document.getElementById('cvContent').innerHTML;
+      const html = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>CV</title></head>
+        <body style="font-family: Arial, sans-serif;">${content}</body>
+        </html>`;
+      const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Maheesh_Perera_Wijayagunawardana_CV.doc';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
